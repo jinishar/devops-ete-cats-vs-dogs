@@ -1,0 +1,56 @@
+# Q1a (1) Deployment with two replicas
+# Q1a (3) CPU and memory requests/limits
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: catsvsdogs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catsvsdogs
+  namespace: catsvsdogs
+  labels:
+    app: catsvsdogs
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: catsvsdogs
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1          # at most one extra pod during an update
+      maxUnavailable: 0    # never drop below the desired replica count
+  template:
+    metadata:
+      labels:
+        app: catsvsdogs
+    spec:
+      containers:
+        - name: catsvsdogs
+          image: jinishar/catsvsdogs:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10

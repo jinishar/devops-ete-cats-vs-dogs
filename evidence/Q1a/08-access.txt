@@ -1,0 +1,9 @@
+PS D:\MCA\mca v\devops\cia4> kubectl port-forward -n catsvsdogs svc/catsvsdogs-service 8088:80
+Forwarding from 127.0.0.1:8088 -> 3000
+Forwarding from [::1]:8088 -> 3000
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s http://localhost:8088/health
+{"status":"UP","version":"v2"}
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -X POST -H 'Content-Type: application/json' -d '{"animal":"cats"}' http://localhost:8088/vote
+{"cats":1,"dogs":0}
+

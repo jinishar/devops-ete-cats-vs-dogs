@@ -1,0 +1,17 @@
+# Q1a (2) Service exposing the Cats vs Dogs application
+apiVersion: v1
+kind: Service
+metadata:
+  name: catsvsdogs-service
+  namespace: catsvsdogs
+  labels:
+    app: catsvsdogs
+spec:
+  type: NodePort
+  selector:
+    app: catsvsdogs
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+      nodePort: 30080

@@ -1,0 +1,12 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q1a-kubernetes/deployment.yaml
+namespace/catsvsdogs created
+deployment.apps/catsvsdogs created
+
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q1a-kubernetes/service.yaml
+service/catsvsdogs-service created
+
+PS D:\MCA\mca v\devops\cia4> kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+Waiting for deployment "catsvsdogs" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 of 2 updated replicas are available...
+deployment "catsvsdogs" successfully rolled out
+

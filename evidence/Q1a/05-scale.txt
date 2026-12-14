@@ -1,0 +1,19 @@
+PS D:\MCA\mca v\devops\cia4> kubectl scale deployment catsvsdogs -n catsvsdogs --replicas=4
+deployment.apps/catsvsdogs scaled
+
+PS D:\MCA\mca v\devops\cia4> kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+Waiting for deployment "catsvsdogs" rollout to finish: 2 of 4 updated replicas are available...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 of 4 updated replicas are available...
+deployment "catsvsdogs" successfully rolled out
+
+PS D:\MCA\mca v\devops\cia4> kubectl get deployments -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   4/4     4            4           2m5s
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs
+NAME                          READY   STATUS    RESTARTS   AGE
+catsvsdogs-7947f895d4-57p6k   1/1     Running   0          2m6s
+catsvsdogs-7947f895d4-6d2gb   1/1     Running   0          8s
+catsvsdogs-7947f895d4-7qfgn   1/1     Running   0          2m6s
+catsvsdogs-7947f895d4-qqtjg   1/1     Running   0          8s
+

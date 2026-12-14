@@ -1,0 +1,2 @@
+PS D:\MCA\mca v\devops\cia4> kubectl get deployment catsvsdogs -n catsvsdogs -o jsonpath='{.spec.template.spec.containers[0].resources}'
+{"limits":{"cpu":"250m","memory":"128Mi"},"requests":{"cpu":"100m","memory":"64Mi"}}

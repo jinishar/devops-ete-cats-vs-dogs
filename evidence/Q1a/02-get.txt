@@ -1,0 +1,13 @@
+PS D:\MCA\mca v\devops\cia4> kubectl get deployments -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   2/2     2            2           52s
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs -o wide
+NAME                          READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+catsvsdogs-7947f895d4-57p6k   1/1     Running   0          52s   10.244.0.5   minikube   <none>           <none>
+catsvsdogs-7947f895d4-7qfgn   1/1     Running   0          52s   10.244.0.6   minikube   <none>           <none>
+
+PS D:\MCA\mca v\devops\cia4> kubectl get svc -n catsvsdogs
+NAME                 TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+catsvsdogs-service   NodePort   10.108.177.176   <none>        80:30080/TCP   53s
+
