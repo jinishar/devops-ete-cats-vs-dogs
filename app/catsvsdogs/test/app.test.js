@@ -49,3 +49,8 @@ test('metrics endpoint exposes Prometheus metrics', async () => {
   const res = await fetch(`${base}/metrics`);
   assert.match(await res.text(), /http_requests_total/);
 });
+
+test('home page shows the total votes', async () => {
+  const res = await fetch(base);
+  assert.match(await res.text(), /Total votes: <b>\d+<\/b>/);
+});

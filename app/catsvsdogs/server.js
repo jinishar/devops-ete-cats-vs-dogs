@@ -57,6 +57,7 @@ function createApp() {
  <form class="card" method="post" action="/vote"><div class="emoji">🐶</div><div class="count">${votes.dogs}</div>
   <input type="hidden" name="animal" value="dogs"><button>Vote Dogs</button></form>
 </div>
+<p>Total votes: <b>${votes.cats + votes.dogs}</b> &middot; Leading: <b>${votes.cats === votes.dogs ? 'Tie' : votes.cats > votes.dogs ? 'Cats' : 'Dogs'}</b></p>
 <footer>Served by pod: ${process.env.HOSTNAME || 'local'} &middot; DB credentials loaded from Secret: ${DB_USER && DB_PASSWORD ? 'yes (user=' + DB_USER + ')' : 'no'}</footer>
 </body></html>`;
 

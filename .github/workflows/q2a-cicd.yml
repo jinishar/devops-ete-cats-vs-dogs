@@ -1,0 +1,126 @@
+# Q2a - CI/CD pipeline for the Cats vs Dogs application
+# build -> test -> publish (Docker Hub) -> deploy (Kubernetes / Minikube via self-hosted runner)
+name: Q2a Cats vs Dogs CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/catsvsdogs/**"
+      - ".github/workflows/q2a-cicd.yml"
+  workflow_dispatch:
+
+env:
+  IMAGE: jinishar/catsvsdogs
+  VERSION: "1.0.${{ github.run_number }}"
+
+jobs:
+  build:
+    name: Build application and Docker image
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app/catsvsdogs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/catsvsdogs/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Docker image
+        run: |
+          docker build --build-arg APP_VERSION=${VERSION} -t ${IMAGE}:${VERSION} .
+          docker save ${IMAGE}:${VERSION} -o /tmp/image.tar
+
+      - name: Upload image for later stages
+        uses: actions/upload-artifact@v4
+        with:
+          name: docker-image
+          path: /tmp/image.tar
+          retention-days: 1
+
+  test:
+    name: Automated tests
+    runs-on: ubuntu-latest
+    needs: build
+    defaults:
+      run:
+        working-directory: app/catsvsdogs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/catsvsdogs/package-lock.json
+
+      - name: Unit / API tests
+        run: |
+          npm ci
+          npm test
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: docker-image
+          path: /tmp
+
+      - name: Container smoke test
+        run: |
+          docker load -i /tmp/image.tar
+          docker run -d --name smoke -p 3000:3000 ${IMAGE}:${VERSION}
+          for i in $(seq 1 15); do curl -sf http://localhost:3000/health && break; sleep 2; done
+          curl -sf http://localhost:3000/health | grep "\"version\":\"${VERSION}\""
+          docker rm -f smoke
+
+  publish:
+    name: Push image to Docker Hub
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: docker-image
+          path: /tmp
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Tag and push
+        run: |
+          docker load -i /tmp/image.tar
+          docker tag ${IMAGE}:${VERSION} ${IMAGE}:latest
+          docker push ${IMAGE}:${VERSION}
+          docker push ${IMAGE}:latest
+
+  deploy:
+    name: Deploy to Kubernetes
+    runs-on: self-hosted          # runner on the machine that runs the Minikube cluster
+    needs: publish
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Update the deployment image
+        run: |
+          kubectl config use-context minikube
+          kubectl set image deployment/catsvsdogs catsvsdogs=${env:IMAGE}:${env:VERSION} -n catsvsdogs
+          kubectl annotate deployment/catsvsdogs -n catsvsdogs kubernetes.io/change-cause="CI/CD run ${{ github.run_number }}: ${env:IMAGE}:${env:VERSION}" --overwrite
+
+      - name: Wait for rolling update
+        run: kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+
+      - name: Verify
+        run: |
+          kubectl get deployment catsvsdogs -n catsvsdogs -o wide
+          kubectl get pods -n catsvsdogs -l app=catsvsdogs
+          kubectl rollout history deployment/catsvsdogs -n catsvsdogs
