@@ -1,0 +1,4 @@
+Cats vs Dogs deployed as release {{ .Release.Name }} (revision {{ .Release.Revision }}).
+Access it with:
+  kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "catsvsdogs.fullname" . }} 8089:{{ .Values.service.port }}
+  then open http://localhost:8089

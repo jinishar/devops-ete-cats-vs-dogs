@@ -1,0 +1,43 @@
+PS D:\MCA\mca v\devops\cia4> helm upgrade cvd-release Q1b-jobs-config-helm/helm/catsvsdogs --namespace catsvsdogs-helm --set config.appTitle='Cats vs Dogs (Helm - upgraded)' --set config.themeColor='#be185d' --set config.environment=production --set replicaCount=3 --wait
+Release "cvd-release" has been upgraded. Happy Helming!
+NAME: cvd-release
+LAST DEPLOYED: Mon Dec 14 08:43:26 2026
+NAMESPACE: catsvsdogs-helm
+STATUS: deployed
+REVISION: 2
+DESCRIPTION: Upgrade complete
+TEST SUITE: None
+NOTES:
+Cats vs Dogs deployed as release cvd-release (revision 2).
+Access it with:
+  kubectl port-forward -n catsvsdogs-helm svc/cvd-release-catsvsdogs 8089:80
+  then open http://localhost:8089
+
+PS D:\MCA\mca v\devops\cia4> helm list -n catsvsdogs-helm
+NAME       	NAMESPACE      	REVISION	UPDATED                              	STATUS  	CHART           	APP VERSION
+cvd-release	catsvsdogs-helm	2       	2026-12-14 08:43:26.1788293 +0530 IST	deployed	catsvsdogs-0.1.0	v2         
+
+PS D:\MCA\mca v\devops\cia4> helm history cvd-release -n catsvsdogs-helm
+REVISION	UPDATED                 	STATUS    	CHART           	APP VERSION	DESCRIPTION     
+1       	Mon Dec 14 08:42:54 2026	superseded	catsvsdogs-0.1.0	v2         	Install complete
+2       	Mon Dec 14 08:43:26 2026	deployed  	catsvsdogs-0.1.0	v2         	Upgrade complete
+
+PS D:\MCA\mca v\devops\cia4> helm get values cvd-release -n catsvsdogs-helm
+USER-SUPPLIED VALUES:
+config:
+  appTitle: Cats vs Dogs (Helm - upgraded)
+  environment: production
+  themeColor: '#be185d'
+replicaCount: 3
+
+PS D:\MCA\mca v\devops\cia4> kubectl get configmap cvd-release-catsvsdogs-config -n catsvsdogs-helm -o jsonpath='{.data}'
+{"APP_TITLE":"Cats vs Dogs (Helm - upgraded)","ENVIRONMENT":"production","THEME_COLOR":"#be185d"}
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs-helm
+NAME                                      READY   STATUS        RESTARTS   AGE
+cvd-release-catsvsdogs-747448f5c4-lg4cx   1/1     Terminating   0          36s
+cvd-release-catsvsdogs-747448f5c4-ljwlh   1/1     Terminating   0          68s
+cvd-release-catsvsdogs-747448f5c4-rx6db   1/1     Terminating   0          68s
+cvd-release-catsvsdogs-86d44c446-dqpz4    1/1     Running       0          36s
+cvd-release-catsvsdogs-86d44c446-hjshx    1/1     Running       0          24s
+cvd-release-catsvsdogs-86d44c446-zkxwl    1/1     Running       0          13s
+

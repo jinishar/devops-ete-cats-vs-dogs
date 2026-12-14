@@ -1,0 +1,22 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q1b-jobs-config-helm/cronjob.yaml
+cronjob.batch/catsvsdogs-maintenance created
+
+PS D:\MCA\mca v\devops\cia4> kubectl get cronjobs -n catsvsdogs
+NAME                     SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+catsvsdogs-maintenance   */2 * * * *   <none>     False     0        <none>          1s
+
+PS D:\MCA\mca v\devops\cia4> kubectl get cronjobs -n catsvsdogs
+NAME                     SCHEDULE      TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+catsvsdogs-maintenance   */2 * * * *   <none>     False     0        49s             2m25s
+
+PS D:\MCA\mca v\devops\cia4> kubectl get jobs -n catsvsdogs
+NAME                              STATUS     COMPLETIONS   DURATION   AGE
+catsvsdogs-maintenance-29953634   Complete   1/1           3s         50s
+catsvsdogs-seed-votes             Complete   1/1           25s        2m52s
+
+PS D:\MCA\mca v\devops\cia4> kubectl logs job/catsvsdogs-maintenance-29953634 -n catsvsdogs
+[maintenance] Mon Dec 14 03:14:00 UTC 2026 starting scheduled maintenance
+[maintenance] health: {"status":"UP","version":"v2"}
+[maintenance] snapshot saved: {"cats":1,"dogs":1}
+[maintenance] cleanup of snapshots older than 60 min done
+

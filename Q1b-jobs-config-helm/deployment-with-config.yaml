@@ -1,0 +1,72 @@
+# Q1b (3)(4) Deployment updated to consume the ConfigMap and Secret
+# (configuration changes without rebuilding the container image)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catsvsdogs
+  namespace: catsvsdogs
+  labels:
+    app: catsvsdogs
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: catsvsdogs
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: catsvsdogs
+    spec:
+      containers:
+        - name: catsvsdogs
+          image: jinishar/catsvsdogs:v2
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: catsvsdogs-config          # injects all ConfigMap keys as env vars
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: catsvsdogs-db-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: catsvsdogs-db-secret
+                  key: DB_PASSWORD
+          volumeMounts:
+            - name: db-secret
+              mountPath: /etc/secrets               # also available as read-only files
+              readOnly: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+      volumes:
+        - name: db-secret
+          secret:
+            secretName: catsvsdogs-db-secret
+            defaultMode: 0400

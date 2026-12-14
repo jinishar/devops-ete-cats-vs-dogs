@@ -1,0 +1,30 @@
+replicaCount: 2
+
+image:
+  repository: jinishar/catsvsdogs
+  tag: v2
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 80
+  nodePort: 30081
+
+# Non-sensitive configuration -> ConfigMap
+config:
+  appTitle: "Cats vs Dogs (Helm)"
+  themeColor: "#b45309"
+  environment: "staging"
+
+# Sample credentials -> Secret (override at install time with --set, never commit real values)
+dbCredentials:
+  user: catsadmin
+  password: changeme
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 128Mi

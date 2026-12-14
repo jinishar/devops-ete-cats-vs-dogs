@@ -1,0 +1,22 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q1b-jobs-config-helm/job.yaml
+job.batch/catsvsdogs-seed-votes created
+
+PS D:\MCA\mca v\devops\cia4> kubectl wait --for=condition=complete job/catsvsdogs-seed-votes -n catsvsdogs --timeout=180s
+job.batch/catsvsdogs-seed-votes condition met
+
+PS D:\MCA\mca v\devops\cia4> kubectl get jobs -n catsvsdogs
+NAME                    STATUS     COMPLETIONS   DURATION   AGE
+catsvsdogs-seed-votes   Complete   1/1           25s        25s
+
+PS D:\MCA\mca v\devops\cia4> kubectl logs job/catsvsdogs-seed-votes -n catsvsdogs
+[seed-job] Seeding initial votes into Cats vs Dogs...
+{"cats":1,"dogs":0}
+{"cats":0,"dogs":1}
+{"cats":1,"dogs":0}
+{"cats":1,"dogs":1}
+{"cats":1,"dogs":1}
+{"cats":0,"dogs":1}
+[seed-job] Health check:
+{"status":"UP","version":"v2"}
+[seed-job] Completed successfully
+

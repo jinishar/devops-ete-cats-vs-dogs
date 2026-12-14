@@ -1,0 +1,30 @@
+# Q1b (2) CronJob - scheduled maintenance task (every 2 minutes for the demo)
+# Checks application health, snapshots the vote counts and cleans up old snapshot files.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: catsvsdogs-maintenance
+  namespace: catsvsdogs
+spec:
+  schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: maintenance
+              image: curlimages/curl:8.11.1
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  echo "[maintenance] $(date) starting scheduled maintenance"
+                  echo "[maintenance] health: $(curl -s http://catsvsdogs-service/health)"
+                  mkdir -p /tmp/snapshots
+                  curl -s http://catsvsdogs-service/api/votes > /tmp/snapshots/votes-$(date +%s).json
+                  echo "[maintenance] snapshot saved: $(cat /tmp/snapshots/*.json)"
+                  find /tmp/snapshots -name '*.json' -mmin +60 -delete
+                  echo "[maintenance] cleanup of snapshots older than 60 min done"

@@ -1,0 +1,36 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q1b-jobs-config-helm/deployment-with-config.yaml
+deployment.apps/catsvsdogs configured
+
+PS D:\MCA\mca v\devops\cia4> kubectl rollout status deployment/catsvsdogs -n catsvsdogs --timeout=180s
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 2 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 3 out of 4 new replicas have been updated...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "catsvsdogs" rollout to finish: 1 old replicas are pending termination...
+deployment "catsvsdogs" successfully rolled out
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs
+NAME                          READY   STATUS    RESTARTS   AGE
+catsvsdogs-6bc5c557ff-4qpbc   1/1     Running   0          59s
+catsvsdogs-6bc5c557ff-dkvkd   1/1     Running   0          45s
+catsvsdogs-6bc5c557ff-rfs9p   1/1     Running   0          38s
+catsvsdogs-6bc5c557ff-tlm7b   1/1     Running   0          52s
+
+PS D:\MCA\mca v\devops\cia4> kubectl exec -n catsvsdogs catsvsdogs-6bc5c557ff-4qpbc -- printenv APP_TITLE THEME_COLOR ENVIRONMENT LOG_LEVEL DB_USER
+Cats vs Dogs - Kubernetes Edition
+#0f766e
+production
+info
+catsadmin
+
+PS D:\MCA\mca v\devops\cia4> kubectl exec -n catsvsdogs catsvsdogs-6bc5c557ff-4qpbc -- ls -l /etc/secrets/
+total 0
+lrwxrwxrwx    1 root     root            18 Dec 14 03:10 DB_PASSWORD -> ..data/DB_PASSWORD
+lrwxrwxrwx    1 root     root            14 Dec 14 03:10 DB_USER -> ..data/DB_USER
+

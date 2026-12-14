@@ -1,0 +1,25 @@
+# Q1b (1) Job - one-time background task: seed initial votes and verify the API
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: catsvsdogs-seed-votes
+  namespace: catsvsdogs
+spec:
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: seed
+          image: curlimages/curl:8.11.1
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "[seed-job] Seeding initial votes into Cats vs Dogs..."
+              for i in 1 2 3; do
+                curl -s -X POST -H 'Content-Type: application/json' -d '{"animal":"cats"}' http://catsvsdogs-service/vote; echo
+                curl -s -X POST -H 'Content-Type: application/json' -d '{"animal":"dogs"}' http://catsvsdogs-service/vote; echo
+              done
+              echo "[seed-job] Health check:"; curl -s http://catsvsdogs-service/health; echo
+              echo "[seed-job] Completed successfully"

@@ -1,0 +1,11 @@
+# Q1b (3) ConfigMap - non-sensitive application configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catsvsdogs-config
+  namespace: catsvsdogs
+data:
+  APP_TITLE: "Cats vs Dogs - Kubernetes Edition"
+  THEME_COLOR: "#0f766e"
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "info"
