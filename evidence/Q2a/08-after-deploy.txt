@@ -1,0 +1,26 @@
+PS D:\MCA\mca v\devops\cia4> kubectl get deployment catsvsdogs -n catsvsdogs -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                      SELECTOR
+catsvsdogs   4/4     4            4           65m   catsvsdogs   jinishar/catsvsdogs:1.0.1   app=catsvsdogs
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs -l app=catsvsdogs
+NAME                         READY   STATUS    RESTARTS   AGE
+catsvsdogs-cf9db6bd5-qcrf6   1/1     Running   0          49s
+catsvsdogs-cf9db6bd5-v2p46   1/1     Running   0          43s
+catsvsdogs-cf9db6bd5-ws9m5   1/1     Running   0          55s
+catsvsdogs-cf9db6bd5-x9jb8   1/1     Running   0          69s
+
+PS D:\MCA\mca v\devops\cia4> kubectl rollout history deployment/catsvsdogs -n catsvsdogs
+deployment.apps/catsvsdogs 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Update image to jinishar/catsvsdogs:v2
+3         Update image to jinishar/catsvsdogs:v2
+4         CI/CD run 1: jinishar/catsvsdogs:1.0.1
+
+
+PS D:\MCA\mca v\devops\cia4> docker pull -q jinishar/catsvsdogs:1.0.1
+docker.io/jinishar/catsvsdogs:1.0.1
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s http://localhost:8088/health
+{"status":"UP","version":"1.0.1"}
+

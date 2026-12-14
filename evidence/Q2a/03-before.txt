@@ -1,0 +1,12 @@
+PS D:\MCA\mca v\devops\cia4> kubectl get deployment catsvsdogs -n catsvsdogs -o wide
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                   SELECTOR
+catsvsdogs   4/4     4            4           62m   catsvsdogs   jinishar/catsvsdogs:v2   app=catsvsdogs
+
+PS D:\MCA\mca v\devops\cia4> kubectl rollout history deployment/catsvsdogs -n catsvsdogs
+deployment.apps/catsvsdogs 
+REVISION  CHANGE-CAUSE
+1         <none>
+2         Update image to jinishar/catsvsdogs:v2
+3         Update image to jinishar/catsvsdogs:v2
+
+
