@@ -1,0 +1,16 @@
+# Q2b (4) Resource-related issue simulation: heavy traffic spike (HTTP load test)
+# drives the pods towards their 250m CPU limit -> CatsVsDogsHighCPU alert
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: traffic-spike
+  namespace: catsvsdogs
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hey
+          image: williamyeh/hey:latest
+          args: ["-z", "4m", "-c", "80", "http://catsvsdogs-service/"]

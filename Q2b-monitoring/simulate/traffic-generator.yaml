@@ -1,0 +1,30 @@
+# Normal user traffic so the dashboard shows request rate / votes
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: traffic-generator
+  namespace: catsvsdogs
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: traffic-generator }
+  template:
+    metadata:
+      labels: { app: traffic-generator }
+    spec:
+      containers:
+        - name: traffic
+          image: curlimages/curl:8.11.1
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              while true; do
+                curl -s -o /dev/null http://catsvsdogs-service/
+                if [ $((RANDOM % 2)) -eq 0 ]; then A=cats; else A=dogs; fi
+                curl -s -o /dev/null -X POST -H 'Content-Type: application/json' -d "{\"animal\":\"$A\"}" http://catsvsdogs-service/vote
+                curl -s -o /dev/null http://catsvsdogs-service/api/votes
+                sleep 0.5
+              done
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }

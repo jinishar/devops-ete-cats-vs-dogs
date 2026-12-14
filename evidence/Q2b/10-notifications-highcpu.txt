@@ -1,0 +1,13 @@
+﻿PS D:\MCA\mca v\devops\cia4> kubectl get jobs -n catsvsdogs traffic-spike
+NAME            STATUS    COMPLETIONS   DURATION   AGE
+traffic-spike   Running   0/1           3m26s      3m26s
+
+PS D:\MCA\mca v\devops\cia4> .\Q2b-monitoring\show-notifications.ps1
+
+Started  Status   Alert             Severity Pod                         Summary                                      
+-------  ------   -----             -------- ---                         -------                                      
+08:50:35 FIRING   CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN             
+08:50:35 RESOLVED CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN             
+09:00:16 FIRING   CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-rfs9p High CPU usage on catsvsdogs-6bc5c557ff-rfs9p
+09:00:16 RESOLVED CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-rfs9p High CPU usage on catsvsdogs-6bc5c557ff-rfs9p
+

@@ -1,0 +1,56 @@
+# Q2b - Helm values for prometheus-community/kube-prometheus-stack
+# Installs Prometheus, Alertmanager, Grafana, node-exporter and kube-state-metrics.
+#   helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring --create-namespace -f kube-prometheus-values.yaml
+
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    # pick up ServiceMonitors / PrometheusRules from every namespace, not only Helm-labelled ones
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    retention: 2d
+
+alertmanager:
+  config:
+    global:
+      resolve_timeout: 2m
+    route:
+      receiver: ops-team
+      group_by: ["alertname", "namespace"]
+      group_wait: 10s
+      group_interval: 30s
+      repeat_interval: 5m
+      routes:
+        - receiver: "null"
+          matchers:
+            - alertname =~ "Watchdog|InfoInhibitor"
+    receivers:
+      - name: "null"
+      # Operations team notification channel (webhook). In production this would be
+      # Slack / e-mail / PagerDuty; here it is an in-cluster webhook receiver whose logs
+      # show every notification Alertmanager sends.
+      - name: ops-team
+        webhook_configs:
+          - url: http://alert-webhook-receiver.monitoring.svc:8080/alerts
+            send_resolved: true
+
+grafana:
+  adminPassword: admin123   # demo-only password for the local cluster
+  defaultDashboardsTimezone: browser
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+
+# minikube control-plane components are not reachable for scraping
+kubeEtcd:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false

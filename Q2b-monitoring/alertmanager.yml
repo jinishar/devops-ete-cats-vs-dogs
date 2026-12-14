@@ -1,0 +1,47 @@
+# Q2b (2) Alertmanager configuration (exported from the running cluster; source: kube-prometheus-values.yaml)
+# All alerts are routed to the 'ops-team' webhook receiver.
+global:
+  resolve_timeout: 2m
+route:
+  receiver: ops-team
+  group_by:
+  - alertname
+  - namespace
+  routes:
+  - receiver: "null"
+    matchers:
+    - alertname =~ "Watchdog|InfoInhibitor"
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 5m
+inhibit_rules:
+- target_matchers:
+  - severity =~ warning|info
+  source_matchers:
+  - severity = critical
+  equal:
+  - namespace
+  - alertname
+- target_matchers:
+  - severity = info
+  source_matchers:
+  - severity = warning
+  equal:
+  - namespace
+  - alertname
+- target_matchers:
+  - severity = info
+  source_matchers:
+  - alertname = InfoInhibitor
+  equal:
+  - namespace
+- target_matchers:
+  - alertname = InfoInhibitor
+receivers:
+- name: "null"
+- name: ops-team
+  webhook_configs:
+  - send_resolved: true
+    url: http://alert-webhook-receiver.monitoring.svc:8080/alerts
+templates:
+- /etc/alertmanager/config/*.tmpl

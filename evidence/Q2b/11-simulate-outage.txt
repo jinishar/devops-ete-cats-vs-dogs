@@ -1,0 +1,17 @@
+PS D:\MCA\mca v\devops\cia4> kubectl scale deployment catsvsdogs -n catsvsdogs --replicas=0
+deployment.apps/catsvsdogs scaled
+
+PS D:\MCA\mca v\devops\cia4> kubectl get deployment catsvsdogs -n catsvsdogs
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+catsvsdogs   0/0     0            0           26m
+
+PS D:\MCA\mca v\devops\cia4> kubectl get endpointslices -n catsvsdogs -l kubernetes.io/service-name=catsvsdogs-service
+NAME                       ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+catsvsdogs-service-gfpws   IPv4          <unset>   <unset>     26m
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs -l app=catsvsdogs
+No resources found in catsvsdogs namespace.
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -m 5 http://localhost:8088/health; "curl exit code: $LASTEXITCODE (application unreachable)"
+curl exit code: 52 (application unreachable)
+

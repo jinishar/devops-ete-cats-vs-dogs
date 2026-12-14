@@ -1,0 +1,29 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q2b-monitoring/servicemonitor.yaml -f Q2b-monitoring/alert-rules.yaml -f Q2b-monitoring/alert-webhook-receiver.yaml
+servicemonitor.monitoring.coreos.com/catsvsdogs created
+prometheusrule.monitoring.coreos.com/catsvsdogs-alerts created
+deployment.apps/alert-webhook-receiver created
+service/alert-webhook-receiver created
+
+PS D:\MCA\mca v\devops\cia4> kubectl create configmap catsvsdogs-dashboard -n monitoring --from-file=Q2b-monitoring/grafana-dashboard.json
+configmap/catsvsdogs-dashboard created
+
+PS D:\MCA\mca v\devops\cia4> kubectl label configmap catsvsdogs-dashboard -n monitoring grafana_dashboard=1
+configmap/catsvsdogs-dashboard labeled
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n monitoring
+NAME                                                     READY   STATUS    RESTARTS   AGE
+alert-webhook-receiver-7dfbb988cd-8f54s                  1/1     Running   0          26s
+alertmanager-monitoring-kube-prometheus-alertmanager-0   2/2     Running   0          2m44s
+monitoring-grafana-f47897866-rr9pd                       3/3     Running   0          3m
+monitoring-kube-prometheus-operator-6b77dd6c5b-8xpl7     1/1     Running   0          3m
+monitoring-kube-state-metrics-ff7ff689b-pl9kh            1/1     Running   0          3m
+monitoring-prometheus-node-exporter-mhqkl                1/1     Running   0          3m
+prometheus-monitoring-kube-prometheus-prometheus-0       2/2     Running   0          2m43s
+
+PS D:\MCA\mca v\devops\cia4> kubectl get servicemonitor,prometheusrule -n catsvsdogs
+NAME                                              AGE
+servicemonitor.monitoring.coreos.com/catsvsdogs   26s
+
+NAME                                                     AGE
+prometheusrule.monitoring.coreos.com/catsvsdogs-alerts   26s
+

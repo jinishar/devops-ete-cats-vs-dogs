@@ -1,0 +1,13 @@
+﻿PS D:\MCA\mca v\devops\cia4> .\Q2b-monitoring\show-notifications.ps1
+
+Started  Status   Alert             Severity Pod                         Summary                                      
+-------  ------   -----             -------- ---                         -------                                      
+08:50:35 FIRING   CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN             
+08:50:35 RESOLVED CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN             
+09:00:16 FIRING   CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-rfs9p High CPU usage on catsvsdogs-6bc5c557ff-rfs9p
+09:00:16 RESOLVED CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-rfs9p High CPU usage on catsvsdogs-6bc5c557ff-rfs9p
+09:02:01 FIRING   CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-tlm7b High CPU usage on catsvsdogs-6bc5c557ff-tlm7b
+09:02:01 RESOLVED CatsVsDogsHighCPU warning  catsvsdogs-6bc5c557ff-tlm7b High CPU usage on catsvsdogs-6bc5c557ff-tlm7b
+09:03:20 FIRING   CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN             
+09:03:20 RESOLVED CatsVsDogsDown    critical                             Cats vs Dogs application is DOWN
+

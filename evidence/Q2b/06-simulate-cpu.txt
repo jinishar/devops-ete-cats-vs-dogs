@@ -1,0 +1,25 @@
+PS D:\MCA\mca v\devops\cia4> kubectl apply -f Q2b-monitoring/simulate/cpu-stress-job.yaml
+job.batch/traffic-spike created
+
+PS D:\MCA\mca v\devops\cia4> kubectl get pods -n catsvsdogs
+NAME                                    READY   STATUS      RESTARTS   AGE
+catsvsdogs-6bc5c557ff-4qpbc             1/1     Running     0          19m
+catsvsdogs-6bc5c557ff-dkvkd             1/1     Running     0          19m
+catsvsdogs-6bc5c557ff-rfs9p             1/1     Running     0          19m
+catsvsdogs-6bc5c557ff-tlm7b             1/1     Running     0          19m
+catsvsdogs-maintenance-29953646-kndcz   0/1     Completed   0          4m27s
+catsvsdogs-maintenance-29953648-kkdtr   0/1     Completed   0          2m27s
+catsvsdogs-maintenance-29953650-7crkf   0/1     Completed   0          27s
+catsvsdogs-seed-votes-mdlgr             0/1     Completed   0          18m
+traffic-generator-7bcf9b6c45-kch6s      1/1     Running     0          6m50s
+traffic-spike-rfghs                     1/1     Running     0          2m35s
+
+PS D:\MCA\mca v\devops\cia4> kubectl top pods -n catsvsdogs
+NAME                                 CPU(cores)   MEMORY(bytes)   
+catsvsdogs-6bc5c557ff-4qpbc          225m         29Mi            
+catsvsdogs-6bc5c557ff-dkvkd          228m         30Mi            
+catsvsdogs-6bc5c557ff-rfs9p          228m         30Mi            
+catsvsdogs-6bc5c557ff-tlm7b          231m         30Mi            
+traffic-generator-7bcf9b6c45-kch6s   29m          1Mi             
+traffic-spike-rfghs                  447m         87Mi            
+
