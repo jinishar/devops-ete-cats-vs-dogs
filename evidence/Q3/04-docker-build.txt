@@ -1,0 +1,75 @@
+PS D:\MCA\mca v\devops\cia4> docker build -t node-mongo-app:1.0 Q3-node-mongo-compose
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 453B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 109B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#5 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 39.16kB done
+#6 DONE 0.0s
+
+#7 [2/5] WORKDIR /app
+#7 CACHED
+
+#8 [3/5] COPY package*.json ./
+#8 DONE 0.0s
+
+#9 [4/5] RUN npm ci --omit=dev
+#9 3.637 
+#9 3.637 added 77 packages, and audited 78 packages in 3s
+#9 3.637 
+#9 3.637 31 packages are looking for funding
+#9 3.637   run `npm fund` for details
+#9 3.639 
+#9 3.639 found 0 vulnerabilities
+#9 3.642 npm notice
+#9 3.642 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#9 3.642 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#9 3.642 npm notice To update run: npm install -g npm@12.2.3
+#9 3.642 npm notice
+#9 DONE 3.8s
+
+#10 [5/5] COPY src ./src
+#10 DONE 0.1s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.9s done
+#11 exporting manifest sha256:39c59d79b028ff205ee945e583dc1a489a80af512e109f712b92f575faaa2afb 0.0s done
+#11 exporting config sha256:b7c37cb91ca41baf4b07a3bc8bf254b85b068f68bf8cb9ca034b86e18abff464 0.0s done
+#11 exporting attestation manifest sha256:583af8b3cbe911ef797714a14c7b476c63073997437865de15883ee4de3157dd 0.0s done
+#11 exporting manifest list sha256:caa38cac5f1d7a6844aa107847e5f0d3c72a03bfadc9766a5710d839f26f0ee5 0.0s done
+#11 naming to docker.io/library/node-mongo-app:1.0 done
+#11 unpacking to docker.io/library/node-mongo-app:1.0
+#11 unpacking to docker.io/library/node-mongo-app:1.0 0.5s done
+#11 DONE 1.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/j9ufkmyht1dlkvvuybmb23qk5
+
+PS D:\MCA\mca v\devops\cia4> docker tag node-mongo-app:1.0 jinishar/node-mongo-app:1.0
+
+PS D:\MCA\mca v\devops\cia4> docker tag node-mongo-app:1.0 jinishar/node-mongo-app:latest
+
+PS D:\MCA\mca v\devops\cia4> docker images jinishar/node-mongo-app
+IMAGE                            ID             DISK USAGE   CONTENT SIZE   EXTRA
+jinishar/node-mongo-app:1.0      caa38cac5f1d        263MB         66.2MB        
+jinishar/node-mongo-app:latest   caa38cac5f1d        263MB         66.2MB        
+

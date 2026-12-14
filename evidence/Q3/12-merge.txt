@@ -1,0 +1,31 @@
+PS D:\MCA\mca v\devops\cia4> git checkout main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+PS D:\MCA\mca v\devops\cia4> git pull origin main
+From https://github.com/jinishar/devops-ete-cats-vs-dogs
+ * branch            main       -> FETCH_HEAD
+   767a5ed..c0eb365  main       -> origin/main
+Updating 767a5ed..c0eb365
+Fast-forward
+ Q3-node-mongo-compose/src/app.js       | 13 ++++++++++---
+ Q3-node-mongo-compose/test/app.test.js | 12 +++++++++++-
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+PS D:\MCA\mca v\devops\cia4> git log --oneline --graph -6
+*   c0eb365 Merge pull request #1 from jinishar/feature/filter-by-pet-type
+|\  
+| * 7c9b90b Add filter by pet type and cat/dog counts
+|/  
+* 767a5ed Q3: Node.js + MongoDB app with Dockerfile, Docker Compose and CI workflow
+* b57ee00 Q2b: Prometheus, Alertmanager and Grafana monitoring with alert simulation
+* b95a508 Q1b: Job, CronJob, ConfigMap, Secret and Helm chart
+* b10fe9e Q1a: Kubernetes Deployment, Service, resources, scaling and rolling update
+
+PS D:\MCA\mca v\devops\cia4> git branch -a
+  feature/filter-by-pet-type
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/feature/filter-by-pet-type
+  remotes/origin/main
+

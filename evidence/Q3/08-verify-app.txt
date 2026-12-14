@@ -1,0 +1,18 @@
+PS D:\MCA\mca v\devops\cia4> curl.exe -s http://localhost:3005/health
+{"status":"UP","database":"connected"}
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -X POST http://localhost:3005/pets -H 'Content-Type: application/json' -d '{"name":"Bruno","type":"Dog","age":"2"}'
+{"name":"Bruno","type":"Dog","age":"2"}
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -X POST http://localhost:3005/pets -H 'Content-Type: application/json' -d '{"name":"Misty","type":"Cat","age":"1"}'
+{"name":"Misty","type":"Cat","age":"1"}
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -X POST http://localhost:3005/pets -H 'Content-Type: application/json' -d '{"name":"Rocky","type":"Dog","age":"4"}'
+{"name":"Rocky","type":"Dog","age":"4"}
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s -X POST http://localhost:3005/pets -H 'Content-Type: application/json' -d '{"name":"Luna","type":"Cat","age":"3"}'
+{"name":"Luna","type":"Cat","age":"3"}
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s http://localhost:3005/api/pets
+[{"name":"Bruno","type":"Dog","age":"2","createdAt":"2026-12-14T03:47:15.956Z"},{"name":"Misty","type":"Cat","age":"1","createdAt":"2026-12-14T03:47:16.150Z"},{"name":"Rocky","type":"Dog","age":"4","createdAt":"2026-12-14T03:47:16.335Z"},{"name":"Luna","type":"Cat","age":"3","createdAt":"2026-12-14T03:47:16.493Z"}]
+

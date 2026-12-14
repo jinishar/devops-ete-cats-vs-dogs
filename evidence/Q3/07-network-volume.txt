@@ -1,0 +1,21 @@
+PS D:\MCA\mca v\devops\cia4> docker network ls --filter name=petboard
+NETWORK ID     NAME                                 DRIVER    SCOPE
+5ac7b9cd18ed   q3-node-mongo-compose_petboard-net   bridge    local
+
+PS D:\MCA\mca v\devops\cia4> docker volume ls --filter name=mongo-data
+DRIVER    VOLUME NAME
+local     q3-node-mongo-compose_mongo-data
+
+PS D:\MCA\mca v\devops\cia4> docker network inspect q3-node-mongo-compose_petboard-net --format '{{range .Containers}}{{.Name}} -> {{.IPv4Address}}{{println}}{{end}}'
+petboard-app -> 172.18.0.3/16
+petboard-mongo -> 172.18.0.2/16
+
+
+PS D:\MCA\mca v\devops\cia4> docker inspect petboard-mongo --format '{{range .Mounts}}{{.Type}}: {{.Name}} -> {{.Destination}}{{println}}{{end}}'
+volume: 6153d105832d2984835e8241bba7616927772f2e89520d00623ac1c24346be9c -> /data/configdb
+volume: q3-node-mongo-compose_mongo-data -> /data/db
+
+
+PS D:\MCA\mca v\devops\cia4> docker exec petboard-app wget -qO- http://mongo:27017
+It looks like you are trying to access MongoDB over HTTP on the native driver port.
+

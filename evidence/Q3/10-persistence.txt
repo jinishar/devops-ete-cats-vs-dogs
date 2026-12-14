@@ -1,0 +1,40 @@
+PS D:\MCA\mca v\devops\cia4> docker compose -f Q3-node-mongo-compose/docker-compose.yml down
+ Container petboard-app Stopping 
+ Container petboard-app Stopped 
+ Container petboard-app Removing 
+ Container petboard-app Removed 
+ Container petboard-mongo Stopping 
+ Container petboard-mongo Stopped 
+ Container petboard-mongo Removing 
+ Container petboard-mongo Removed 
+ Network q3-node-mongo-compose_petboard-net Removing 
+ Network q3-node-mongo-compose_petboard-net Removed 
+
+PS D:\MCA\mca v\devops\cia4> docker volume ls --filter name=mongo-data
+DRIVER    VOLUME NAME
+local     q3-node-mongo-compose_mongo-data
+
+PS D:\MCA\mca v\devops\cia4> docker compose -f Q3-node-mongo-compose/docker-compose.yml up -d
+ Network q3-node-mongo-compose_petboard-net Creating 
+ Network q3-node-mongo-compose_petboard-net Creating 
+ Network q3-node-mongo-compose_petboard-net Created 
+ Network q3-node-mongo-compose_petboard-net Created 
+ Container petboard-mongo Creating 
+ Container petboard-mongo Created 
+ Container petboard-app Creating 
+ Container petboard-app Created 
+ Container petboard-mongo Starting 
+ Container petboard-mongo Started 
+ Container petboard-mongo Waiting 
+ Container petboard-mongo Healthy 
+ Container petboard-app Starting 
+ Container petboard-app Started 
+
+PS D:\MCA\mca v\devops\cia4> docker compose -f Q3-node-mongo-compose/docker-compose.yml ps
+NAME             IMAGE                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+petboard-app     jinishar/node-mongo-app:1.0   "docker-entrypoint.s…"   app       28 seconds ago   Up 16 seconds (healthy)   0.0.0.0:3005->3000/tcp, [::]:3005->3000/tcp
+petboard-mongo   mongo:7                       "docker-entrypoint.s…"   mongo     28 seconds ago   Up 27 seconds (healthy)   27017/tcp
+
+PS D:\MCA\mca v\devops\cia4> curl.exe -s http://localhost:3005/api/pets
+[{"name":"Bruno","type":"Dog","age":"2","createdAt":"2026-12-14T03:47:15.956Z"},{"name":"Misty","type":"Cat","age":"1","createdAt":"2026-12-14T03:47:16.150Z"},{"name":"Rocky","type":"Dog","age":"4","createdAt":"2026-12-14T03:47:16.335Z"},{"name":"Luna","type":"Cat","age":"3","createdAt":"2026-12-14T03:47:16.493Z"}]
+

@@ -1,0 +1,23 @@
+PS D:\MCA\mca v\devops\cia4> git checkout -b feature/filter-by-pet-type
+Switched to a new branch 'feature/filter-by-pet-type'
+
+PS D:\MCA\mca v\devops\cia4> git status --short
+ M Q3-node-mongo-compose/src/app.js
+ M Q3-node-mongo-compose/test/app.test.js
+?? evidence/Q3/
+
+PS D:\MCA\mca v\devops\cia4> git add Q3-node-mongo-compose/src/app.js Q3-node-mongo-compose/test/app.test.js
+
+PS D:\MCA\mca v\devops\cia4> git commit -m 'Add filter by pet type and cat/dog counts'
+[feature/filter-by-pet-type 7c9b90b] Add filter by pet type and cat/dog counts
+ 2 files changed, 21 insertions(+), 4 deletions(-)
+
+PS D:\MCA\mca v\devops\cia4> git push -u origin feature/filter-by-pet-type
+remote: 
+remote: Create a pull request for 'feature/filter-by-pet-type' on GitHub by visiting:        
+remote:      https://github.com/jinishar/devops-ete-cats-vs-dogs/pull/new/feature/filter-by-pet-type        
+remote: 
+To https://github.com/jinishar/devops-ete-cats-vs-dogs.git
+ * [new branch]      feature/filter-by-pet-type -> feature/filter-by-pet-type
+branch 'feature/filter-by-pet-type' set up to track 'origin/feature/filter-by-pet-type'.
+

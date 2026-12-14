@@ -1,0 +1,27 @@
+PS D:\MCA\mca v\devops\cia4> docker push jinishar/node-mongo-app:1.0
+The push refers to repository [docker.io/jinishar/node-mongo-app]
+0de6aaa42d02: Mounted from jinishar/catsvsdogs
+44136fa355b3: Mounted from jinishar/catsvsdogs
+444a4a4502aa: Pushed
+916b0eb93fde: Mounted from jinishar/catsvsdogs
+2901e1b8d05b: Pushed
+7f77bbae202f: Mounted from jinishar/catsvsdogs
+a6b796033a74: Mounted from jinishar/catsvsdogs
+1b8aac0e3cdb: Pushed
+46f952fc30ff: Mounted from jinishar/catsvsdogs
+6bf1865d7eed: Pushed
+1.0: digest: sha256:caa38cac5f1d7a6844aa107847e5f0d3c72a03bfadc9766a5710d839f26f0ee5 size: 856
+
+PS D:\MCA\mca v\devops\cia4> docker push jinishar/node-mongo-app:latest
+The push refers to repository [docker.io/jinishar/node-mongo-app]
+44136fa355b3: Already exists
+916b0eb93fde: Layer already exists
+444a4a4502aa: Already exists
+0de6aaa42d02: Layer already exists
+7f77bbae202f: Layer already exists
+46f952fc30ff: Layer already exists
+a6b796033a74: Layer already exists
+2901e1b8d05b: Layer already exists
+6bf1865d7eed: Layer already exists
+1b8aac0e3cdb: Layer already exists
+latest: digest: sha256:caa38cac5f1d7a6844aa107847e5f0d3c72a03bfadc9766a5710d839f26f0ee5 size: 856

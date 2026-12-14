@@ -1,0 +1,29 @@
+PS D:\MCA\mca v\devops\cia4> git --version
+git version 2.55.0.windows.3
+
+PS D:\MCA\mca v\devops\cia4> git config --global user.name
+Jinisha
+
+PS D:\MCA\mca v\devops\cia4> git config --global user.email
+jinisharosario3@gmail.com
+
+PS D:\MCA\mca v\devops\cia4> git remote -v
+origin	https://github.com/jinishar/devops-ete-cats-vs-dogs.git (fetch)
+origin	https://github.com/jinishar/devops-ete-cats-vs-dogs.git (push)
+
+PS D:\MCA\mca v\devops\cia4> git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+PS D:\MCA\mca v\devops\cia4> git log --oneline
+767a5ed Q3: Node.js + MongoDB app with Dockerfile, Docker Compose and CI workflow
+b57ee00 Q2b: Prometheus, Alertmanager and Grafana monitoring with alert simulation
+b95a508 Q1b: Job, CronJob, ConfigMap, Secret and Helm chart
+b10fe9e Q1a: Kubernetes Deployment, Service, resources, scaling and rolling update
+63c5724 Add Cats vs Dogs voting application with tests and Dockerfile
+
+PS D:\MCA\mca v\devops\cia4> git push origin main
+To https://github.com/jinishar/devops-ete-cats-vs-dogs.git
+   b57ee00..767a5ed  main -> main
+
