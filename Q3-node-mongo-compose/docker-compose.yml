@@ -1,0 +1,40 @@
+# Q3 - Node.js application + MongoDB with Docker Compose
+services:
+  mongo:
+    image: mongo:7
+    container_name: petboard-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: petsdb
+    volumes:
+      - mongo-data:/data/db            # persistent storage for the database
+    networks:
+      - petboard-net
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: jinishar/node-mongo-app:1.0
+    build: .
+    container_name: petboard-app
+    restart: unless-stopped
+    ports:
+      - "3005:3000"                    # host:container
+    environment:
+      MONGO_URL: mongodb://mongo:27017 # "mongo" resolves through the compose network
+      DB_NAME: petsdb
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - petboard-net
+
+networks:
+  petboard-net:
+    driver: bridge
+
+volumes:
+  mongo-data:
