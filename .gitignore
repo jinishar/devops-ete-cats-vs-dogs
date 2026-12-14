@@ -1,0 +1,5 @@
+node_modules/
+*.pdf
+*.log
+.env
+actions-runner/
